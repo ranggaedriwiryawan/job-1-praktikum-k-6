@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Lengkap - Tailwind CSS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to JavaScript file -->
+  <script defer src="index.js"></script>
+</head>
+<body class="flex flex-col min-h-screen font-sans bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md fixed w-full z-20 top-0 left-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <a href="#" class="text-xl font-bold text-indigo-600">Logo</a>
+        </div>
+        <div class="hidden md:flex md:items-center md:space-x-8">
+          <a href="#header" class="text-gray-700 hover:text-indigo-600">Header</a>
+          <a href="#about" class="text-gray-700 hover:text-indigo-600">About</a>
+          <a href="#contact" class="text-gray-700 hover:text-indigo-600">Contact</a>
+          <a href="login.html" class="text-gray-700 hover:text-indigo-600">Login</a>
+        </div>
+        <!-- Hamburger menu button -->
+        <div class="flex items-center md:hidden">
+          <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+            <svg class="block h-6 w-6" id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+            </svg>
+            <svg class="hidden h-6 w-6" id="menu-close-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+      <a href="#header" class="block px-4 py-2 text-gray-700 hover:bg-indigo-100">Header</a>
+      <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-indigo-100">About</a>
+      <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-indigo-100">Contact</a>
+      <a href="login.html" class="block px-4 py-2 text-gray-700 hover:bg-indigo-100">Login</a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="flex-grow pt-20">
+    <!-- Header (Hero Section) -->
+    <section id="header" class="bg-indigo-600 text-white py-20 px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Selamat Datang di Website Kami</h1>
+      <p class="max-w-xl mx-auto mb-8 text-lg md:text-xl">Temukan solusi terbaik untuk kebutuhan Anda dengan layanan profesional dan terpercaya.</p>
+      <a href="#about" class="inline-block bg-white text-indigo-600 font-semibold px-6 py-3 rounded-md shadow hover:bg-gray-100 transition">Pelajari Lebih Lanjut</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Tentang Kami</h2>
+      <p class="text-gray-600 mb-6">Kami adalah perusahaan yang berdedikasi untuk memberikan layanan terbaik dengan fokus pada kualitas dan kepuasan pelanggan.</p>
+      <!-- Optional image or icon -->
+      <div class="flex justify-center">
+        <svg class="w-24 h-24 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.84 4.578c0 3.866-3.582 7-8 7s-8-3.134-8-7a12.083 12.083 0 01.84-4.578L12 14z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-16 px-4 max-w-md mx-auto">
+      <h2 class="text-3xl font-bold mb-6 text-center">Hubungi Kami</h2>
+      <form id="contact-form" novalidate class="space-y-6">
+        <div>
+          <label for="name" class="block text-gray-700 font-semibold mb-2">Nama</label>
+          <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-red-600 text-sm mt-1 hidden" id="name-error">Nama tidak boleh kosong.</p>
+        </div>
+        <div>
+          <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-red-600 text-sm mt-1 hidden" id="email-error">Email tidak boleh kosong dan harus valid.</p>
+        </div>
+        <div>
+          <label for="message" class="block text-gray-700 font-semibold mb-2">Pesan</label>
+          <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <p class="text-red-600 text-sm mt-1 hidden" id="message-error">Pesan tidak boleh kosong.</p>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 rounded-md hover:bg-indigo-700 transition">Kirim Pesan</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6 text-center text-gray-600 text-sm">
+    <p>© 2024 Hak Cipta Dilindungi. | 
+      <a href="#" class="text-indigo-600 hover:underline">Facebook</a> | 
+      <a href="#" class="text-indigo-600 hover:underline">Twitter</a> | 
+      <a href="#" class="text-indigo-600 hover:underline">Instagram</a>
+    </p>
+  </footer>
+</body>
+</html>

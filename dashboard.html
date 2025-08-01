@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Sederhana - Tailwind CSS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to JavaScript file -->
+  <script defer src="dashboard.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans flex flex-col">
+  <header class="bg-indigo-600 text-white p-4 shadow-md">
+    <h1 class="text-2xl font-bold">Dashboard Sederhana</h1>
+  </header>
+
+  <main class="flex-grow p-6 max-w-5xl mx-auto">
+    <!-- Sensor Parameters -->
+    <section aria-label="Parameter Sensor" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div id="sensor-temperature" class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-xl font-semibold mb-2">Suhu</h2>
+        <p class="text-4xl font-bold text-indigo-600" id="temp-value">-- °C</p>
+      </div>
+      <div id="sensor-humidity" class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-xl font-semibold mb-2">Kelembaban</h2>
+        <p class="text-4xl font-bold text-indigo-600" id="humidity-value">-- %</p>
+      </div>
+      <div id="sensor-pressure" class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-xl font-semibold mb-2">Tekanan</h2>
+        <p class="text-4xl font-bold text-indigo-600" id="pressure-value">-- hPa</p>
+      </div>
+    </section>
+
+    <!-- Actuator Controls -->
+    <section aria-label="Kontrol Aktuator" class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Kontrol Aktuator</h2>
+      <div class="flex flex-wrap gap-4">
+        <button id="btn-light-on" class="bg-green-500 text-white px-6 py-3 rounded shadow hover:bg-green-600 transition">Nyalakan Lampu</button>
+        <button id="btn-fan-off" class="bg-red-500 text-white px-6 py-3 rounded shadow hover:bg-red-600 transition">Matikan Kipas</button>
+        <button id="btn-valve-open" class="bg-blue-500 text-white px-6 py-3 rounded shadow hover:bg-blue-600 transition">Buka Katup</button>
+      </div>
+    </section>
+
+    <!-- Activity Log -->
+    <section aria-label="Log Aktivitas" class="bg-white rounded-lg shadow p-6 max-h-64 overflow-y-auto">
+      <h2 class="text-2xl font-bold mb-4">Aktivitas / Log</h2>
+      <ul id="activity-log" class="list-disc list-inside space-y-2 text-gray-700"></ul>
+    </section>
+  </main>
+
+  <footer class="bg-gray-100 py-4 text-center text-gray-600 text-sm">
+    <p>© 2024 Hak Cipta Dilindungi.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halaman Login - Tailwind CSS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to JavaScript file -->
+  <script defer src="login.js"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen font-sans">
+  <main class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-6 text-center text-indigo-600">Login</h1>
+    <form id="login-form" novalidate class="space-y-6">
+      <div>
+        <label for="username" class="block text-gray-700 font-semibold mb-2">Username atau Email</label>
+        <input type="text" id="username" name="username" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p class="text-red-600 text-sm mt-1 hidden" id="username-error">Username atau Email tidak boleh kosong.</p>
+      </div>
+      <div>
+        <label for="password" class="block text-gray-700 font-semibold mb-2">Password</label>
+        <input type="password" id="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p class="text-red-600 text-sm mt-1 hidden" id="password-error">Password tidak boleh kosong.</p>
+      </div>
+      <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 rounded-md hover:bg-indigo-700 transition">Login</button>
+    </form>
+  </main>
+</body>
+</html>
